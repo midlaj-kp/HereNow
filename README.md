@@ -81,7 +81,7 @@ The Student Application acts as the direct interface for the attendees, empoweri
 * **Firmware**: Custom C++ implementation (`hardware/esp32_s3_33_110.ino`).
 * **Functionality**: Heartbeat pulses to the device manager, secure token handling, and low-latency packet delivery.
 
-![ESP32 Hardware Setup](link_to_esp32_image_here)
+![ESP32 Hardware Setup](assets/esp.png)
 *(Space for ESP32 Hardware Image)*
 
 ---
@@ -92,8 +92,8 @@ The Student Application acts as the direct interface for the attendees, empoweri
 ![Dashboard](assets/dashboard.png)
 *(Space for Main Dashboard Image)*
 
-### 2. Live Session Dashboard
-![Live Session Dashboard]()
+### 2. Session creating
+![Live Session Dashboard](assets/slot.png)
 *(Space for Live Session Dashboard Image)*
 
 ### 3. Gateway Device Manager
