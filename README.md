@@ -45,14 +45,13 @@ The system embraces a modern, decoupled microservices-like architecture:
 * **Hardware**: ESP32-S3 Microcontroller, WiFi/BLE stack, integrated C++ firmware.
 
 ![Architecture Diagram](assets/architecture.png)
-*(Space for Architecture Diagram)*
 
 ---
 
 ## 🔄 Workflow Diagram
 
 ![Workflow Diagram](assets/Diagram.png)
-*(Space for Workflow Diagram)*
+
 
 1. Admin schedules a slot via Web Dashboard.
 2. Server triggers the appropriate ESP32 gateway at the scheduled time.
@@ -82,7 +81,7 @@ The Student Application acts as the direct interface for the attendees, empoweri
 * **Functionality**: Heartbeat pulses to the device manager, secure token handling, and low-latency packet delivery.
 
 ![ESP32 Hardware Setup](assets/esp.png)
-*(Space for ESP32 Hardware Image)*
+
 
 ---
 
@@ -90,15 +89,15 @@ The Student Application acts as the direct interface for the attendees, empoweri
 
 ### 1. Main Dashboard
 ![Dashboard](assets/dashboard.png)
-*(Space for Main Dashboard Image)*
+
 
 ### 2. Session creating
 ![Live Session Dashboard](assets/slot.png)
-*(Space for Live Session Dashboard Image)*
+
 
 ### 3. Gateway Device Manager
 ![Device Manager Dashboard](assets/gateway.png)
-*(Space for Gateway Device Manager Image)*
+
 
 ---
 
@@ -120,7 +119,7 @@ To validate the anti-proxy mechanisms and strict physical presence verification,
 **Conclusion**: The system accurately logged continuous physical presence. A student who leaves the room after the initial log-in—or attempts to proxy from afar—fails the continuous polling verification, ensuring 100% authentic attendance data.
 
 ![Attendance Report Result](assets/result.png)
-*(Space for result-image.jpg)*
+
 
 ---
 
