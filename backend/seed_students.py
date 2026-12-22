@@ -4,26 +4,26 @@ from models.models import User
 from core.security import get_password_hash
 
 students = [
-    { "name": 'Midlaj kp', "studentId": '12212894', "email": 'midlaj@example.com' },
-    { "name": 'Abel Joy', "studentId": '12205763', "email": 'abel@example.com' },
-    { "name": 'Yadhu Krishnan', "studentId": '12211253', "email": 'yadhu@example.com' },
-    { "name": 'Shivom Chauhan', "studentId": '12221781', "email": 'shivom@example.com' },
-    { "name": 'Bavya lakshmi OS', "studentId": '12205644', "email": 'bavya@example.com' },
-    { "name": 'Shyam Kishore', "studentId": '12216681', "email": 'shiv7am@example.com' },
-    { "name": 'Anjali Vijay', "studentId": '12200937', "email": 'bavya6@example.com' },
-    { "name": 'Chebrolu Dhanuh', "studentId": '12303202', "email": 'shiva4m@example.com' },
-    { "name": 'Siddharth Singh', "studentId": '12307528', "email": 'bavy2a@example.com' },
-    { "name": 'Harish.R', "studentId": '12205829', "email": 'bavya1@example.com' },
-    { "name": 'Rajiv Kumar', "studentId": '12216447', "email": 'bavya2@example.com' },
-    { "name": 'Chintu ', "studentId": '12201475', "email": 'bavya3@example.com' },
-    { "name": 'Neha ', "studentId": '12207974', "email": 'bavya4@example.com' },
-    { "name": 'Gandi Devi', "studentId": '12206041', "email": 'bavya5@example.com' },
-    { "name": 'Varshini', "studentId": '12210655', "email": 'bavya7@example.com' },
-    { "name": 'Sahil', "studentId": '12212269', "email": 'bavya8@example.com' },
-    { "name": 'Sabeer', "studentId": '12322992', "email": 'bavya9@example.com' },
-    { "name": 'Manas', "studentId": '12223315', "email": 'bavya10@example.com' },
-    { "name": 'chaithanya', "studentId": '12201710', "email": 'bavya11@example.com' },
-    { "name": 'Ashish Kumar', "studentId": '12219412', "email": 'bavya12@example.com' }
+    { "name": 'Student 1', "studentId": '10000001', "email": 'student1@example.com' },
+    { "name": 'Student 2', "studentId": '10000002', "email": 'student2@example.com' },
+    { "name": 'Student 3', "studentId": '10000003', "email": 'student3@example.com' },
+    { "name": 'Student 4', "studentId": '10000004', "email": 'student4@example.com' },
+    { "name": 'Student 5', "studentId": '10000005', "email": 'student5@example.com' },
+    { "name": 'Student 6', "studentId": '10000006', "email": 'student6@example.com' },
+    { "name": 'Student 7', "studentId": '10000007', "email": 'student7@example.com' },
+    { "name": 'Student 8', "studentId": '10000008', "email": 'student8@example.com' },
+    { "name": 'Student 9', "studentId": '10000009', "email": 'student9@example.com' },
+    { "name": 'Student 10', "studentId": '10000010', "email": 'student10@example.com' },
+    { "name": 'Student 11', "studentId": '10000011', "email": 'student11@example.com' },
+    { "name": 'Student 12', "studentId": '10000012', "email": 'student12@example.com' },
+    { "name": 'Student 13', "studentId": '10000013', "email": 'student13@example.com' },
+    { "name": 'Student 14', "studentId": '10000014', "email": 'student14@example.com' },
+    { "name": 'Student 15', "studentId": '10000015', "email": 'student15@example.com' },
+    { "name": 'Student 16', "studentId": '10000016', "email": 'student16@example.com' },
+    { "name": 'Student 17', "studentId": '10000017', "email": 'student17@example.com' },
+    { "name": 'Student 18', "studentId": '10000018', "email": 'student18@example.com' },
+    { "name": 'Student 19', "studentId": '10000019', "email": 'student19@example.com' },
+    { "name": 'Student 20', "studentId": '10000020', "email": 'student20@example.com' }
 ]
 
 async def seed():

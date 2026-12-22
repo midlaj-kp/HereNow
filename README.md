@@ -6,14 +6,14 @@ An advanced, IoT-integrated ecosystem for seamless attendance tracking, live mon
 
 ## 📖 Project Description
 
-The HereNow is designed to automate and digitize everyday organizational tasks like student attendance, live monitoring, and slot management. A core pillar of this system is that it **strictly ensures physical presence within an admin-defined time window**. By combining physical IoT hardware devices placed inside classrooms with strict time-based backend validation and dynamic slots, it prevents proxy attendance and out-of-schedule logging. The project provides live telemetry, device health monitoring, real-time interactive polling, and comprehensive analytics.
+The HereNow is designed to automate and digitize everyday organizational tasks like student attendance, live monitoring, and slot management. A core pillar of this system is that it **checks physical presence within an admin-defined time window**. By combining physical IoT hardware devices placed inside classrooms with strict time-based backend validation and dynamic slots, it makes proxy attendance and out-of-schedule logging harder. The project provides live telemetry, device health monitoring, real-time interactive polling, and comprehensive analytics.
 
 ---
 
 ## ⚙️ Working
 
-1. **Hardware Interaction**: ESP32 modules act as local gateways or nodes in classrooms/labs. They capture data (e.g., student presence, device status) and communicate with the backend via secure APIs or WebSockets.
-2. **Backend Processing**: A Python FastAPI server processes the telemetry, updates the secure database, handles WebSocket connections for real-time polling, and manages device states.
+1. **Hardware Interaction**: ESP32 modules act as local gateways or nodes in classrooms/labs. They receive attendance codes from the backend over WebSocket and broadcast them over BLE.
+2. **Backend Processing**: A Python FastAPI server processes the telemetry, updates the database, handles WebSocket connections for real-time polling, and manages device states.
 3. **Frontend Dashboard**: A React + Vite Web App (powered by TailwindCSS) serves as the control center for administrators and teachers to schedule slots, monitor live sessions, configure devices, and view comprehensive reports.
 4. **Student App Integration**: Students interact with the ecosystem to register their presence, respond to live polls, and access their attendance history seamlessly.
 
@@ -21,10 +21,9 @@ The HereNow is designed to automate and digitize everyday organizational tasks l
 
 ## 🌟 Impact
 
-* **Strict Anti-Proxy Verification**: Mathematically guarantees a student's physical presence by requiring interaction with the localized gateway exactly during the admin-scheduled time.
+* **Proxy Reduction**: Makes proxy attendance harder by requiring a code that is broadcast over BLE in the room and changes during the scheduled time.
 * **Efficiency**: Eliminates manual logging and saves hours of administrative overhead per week.
-* **Accuracy & Transparency**: Real-time and unalterable data collection guarantees a true reflection of attendance and participation.
-* **Scalability**: Capable of handling hundreds of concurrent devices and thousands of student requests across multiple facilities.
+* **Transparency**: Attendance is recorded per polling window, so partial attendance is visible.
 * **Insight & Analytics**: Actionable insights on attendance trends, peak usage slots, and device reliability help management make data-driven decisions.
 
 ---
@@ -41,7 +40,7 @@ The HereNow is designed to automate and digitize everyday organizational tasks l
 
 The system embraces a modern, decoupled microservices-like architecture:
 * **Frontend**: React.js, Vite, TailwindCSS, TypeScript. Features interactive dashboards, live monitor UI, and WebSockets integration.
-* **Backend**: Python, FastAPI, WebSockets (`api/websockets.py`), SQLite/PostgreSQL, Background Workers/Schedulers (`worker/scheduler.py`).
+* **Backend**: Python, FastAPI, WebSockets (`api/websockets.py`), MongoDB (Motor and Beanie), Background Workers/Schedulers (`worker/scheduler.py`).
 * **Hardware**: ESP32-S3 Microcontroller, WiFi/BLE stack, integrated C++ firmware.
 
 ![Architecture Diagram](assets/architecture.png)
@@ -55,9 +54,9 @@ The system embraces a modern, decoupled microservices-like architecture:
 
 1. Admin schedules a slot via Web Dashboard.
 2. Server triggers the appropriate ESP32 gateway at the scheduled time.
-3. ESP32 gateway listens for student identities (via Student App / BLE / RFID).
-4. ESP32 pushes real-time packets to the Server.
-5. Server resolves the data and pushes it to the Admin Live Monitor via WebSockets.
+3. The server sends a 6-character code to the ESP32 over WebSocket, and the ESP32 broadcasts it over BLE.
+4. The student app reads the code in the room and submits it to the server.
+5. Server checks the code and pushes it to the Admin Live Monitor via WebSockets.
 
 ---
 
@@ -77,8 +76,8 @@ The Student Application acts as the direct interface for the attendees, empoweri
 * **Microcontroller**: ESP32-S3 (Dual-core XTensa LX7), 240 MHz.
 * **Connectivity**: 2.4 GHz Wi-Fi & Bluetooth 5 (LE).
 * **Memory**: Integrated SRAM and Flash.
-* **Firmware**: Custom C++ implementation (`hardware/esp32_s3_33_110.ino`).
-* **Functionality**: Heartbeat pulses to the device manager, secure token handling, and low-latency packet delivery.
+* **Firmware**: Custom C++ implementation (`hardware/esp32.ino`).
+* **Functionality**: Connects to the backend by WebSocket, broadcasts the current code over BLE, sends a heartbeat every 15 seconds and reconnects if the link drops.
 
 ![ESP32 Hardware Setup](assets/esp.png)
 
@@ -103,7 +102,7 @@ The Student Application acts as the direct interface for the attendees, empoweri
 
 ## 🧪 System Testing & Results
 
-To validate the anti-proxy mechanisms and strict physical presence verification, the system was subjected to real-world continuous polling tests. The goal was to prove the system can detect "punch-and-leave" behavior.
+To validate the anti-proxy mechanisms and strict physical presence verification, one small two-person test was run. The goal was to check that the system can detect "punch-and-leave" behavior.
 
 ### Test Configuration (`test-1`)
 * **Total Duration**: 5 minutes
@@ -112,14 +111,22 @@ To validate the anti-proxy mechanisms and strict physical presence verification,
 * **Passing Criteria**: A student must be physically present and acknowledge at least **3 out of 5** (or ≥ 75% depending on config) windows to pass.
 
 ### Results Analysis
-* **Student 1 (Midlaj kp)**: Successfully logged presence in 4 out of 5 windows (80% ratio). Met the minimum threshold and was marked as **PASS**.
-* **Student 2 (Abel Joy)**: Only logged presence in 2 out of 5 windows (40% ratio). Failed to meet the threshold and was marked as **FAIL**.
+* **Student 1**: Successfully logged presence in 4 out of 5 windows (80% ratio). Met the minimum threshold and was marked as **PASS**.
+* **Student 2**: Only logged presence in 2 out of 5 windows (40% ratio). Failed to meet the threshold and was marked as **FAIL**.
 * **Overall Metrics**: 2 Total Students, 1 Passed, 1 Failed (50% Pass Rate).
 
-**Conclusion**: The system accurately logged continuous physical presence. A student who leaves the room after the initial log-in—or attempts to proxy from afar—fails the continuous polling verification, ensuring 100% authentic attendance data.
+**Conclusion**: In this test, the student who missed most polling windows was marked as failed. Two people and one session is too small a test to give an accuracy figure.
 
 ![Attendance Report Result](assets/result.png)
 
+
+---
+
+## ⚠️ Known Limitations
+
+* The `frontend` folder is a broken link in this repository, so the dashboard code is not available here yet.
+* The Student App source code is not included.
+* The ESP32 connects over plain `ws://`, without encryption or authentication. The BLE code can be read by any nearby device.
 
 ---
 
@@ -147,8 +154,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 pip install -r requirements.txt
-# Copy environment variables (modify as needed)
-cp .env.example .env 
+# Create a .env file with MONGODB_URL, DATABASE_NAME and SECRET_KEY
 
 # Run the server
 uvicorn main:app --reload
@@ -167,7 +173,7 @@ bun run dev
 *The frontend portal will be available at `http://localhost:5173`*
 
 ### 4. Hardware Setup
-1. Open `hardware/esp32_s3_33_110.ino` in Arduino IDE.
+1. Open `hardware/esp32.ino` in Arduino IDE.
 2. Install the necessary ESP32 board packages.
 3. Update the WiFi credentials and Backend Endpoint IP inside the code.
 4. Flash to the ESP32-S3 module via USB.
